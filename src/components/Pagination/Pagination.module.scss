@@ -1,0 +1,38 @@
+@import '../../scss/variables';
+
+.root {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+  :global {
+    li {
+      margin: 0;
+      a {
+        display: block;
+        padding: 8px 12px;
+        color: $black;
+        text-decoration: none;
+        border-radius: 25px;
+        
+        &:hover {
+          background: rgba(lighten($background, 15%), 0.8);
+          cursor: pointer;
+        }
+      }
+      &.selected a {
+        background: rgba(darken($background, 40%), 0.5);;
+        color: white;
+      }
+      &.previous a,
+      &.next a {
+        background: $background;
+      }
+      &.disabled a {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

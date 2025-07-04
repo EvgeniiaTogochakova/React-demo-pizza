@@ -1,0 +1,11 @@
+services:
+  app:
+    image: node:22-bookworm
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    ports:
+      - "3000:3000"
+    command: sleep infinity
+    environment:
+      - VSCODE_SKIP_USERENVPROBE=1
