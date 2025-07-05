@@ -5,10 +5,13 @@ import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import PizzaBlock from '../components/PizzaBlock';
 import { fetcher } from '../utils/fetcher';
 import Pagination from '../components/Pagination';
+import { SearchContext } from '../App';
 
 const itemsPerPage = 4;
 
-export const Home = ({ searchValue }) => {
+export const Home = () => {
+  const { searchValue } = React.useContext(SearchContext);
+
   const [pizzas, setPizzas] = React.useState([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [categoryId, setCategoryId] = React.useState(0);
@@ -74,8 +77,8 @@ export const Home = ({ searchValue }) => {
           renderedPizzas
         ) : (
           <div style={{ color: 'orangered', font: 20, textAlign: 'center' }}>
-            Ничего не найдено запросу{' '}
-            <span style={{ borderRadius: 25, border: '2px solid red', padding: 8 }}>
+            Ничего&nbsp;не&nbsp;найдено&nbsp;по&nbsp;запросу{' '}
+            <span style={{ borderRadius: 25, border: '2px solid red', padding: 4 }}>
               {searchValue ? `'${searchValue}'` : ''}
             </span>
           </div>
