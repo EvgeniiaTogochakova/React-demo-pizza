@@ -1,4 +1,6 @@
 import React from 'react';
+
+import { useSelector } from 'react-redux';
 import Categories from '../components/Categories';
 import Sort from '../components/Sort';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
@@ -10,13 +12,13 @@ import { SearchContext } from '../App';
 const itemsPerPage = 4;
 
 export const Home = () => {
+  const { categoryId, sort, asc } = useSelector((state) => state.filter);
+
   const { searchValue } = React.useContext(SearchContext);
 
   const [pizzas, setPizzas] = React.useState([]);
   const [isLoading, setIsLoading] = React.useState(true);
-  const [categoryId, setCategoryId] = React.useState(0);
-  const [sortType, setSortType] = React.useState({ name: 'популярности', sortProperty: 'rating' });
-  const [asc, setAsc] = React.useState(false);
+
   const [currentPage, setCurrentPage] = React.useState(1);
   const [totalCount, setTotalCount] = React.useState(0); // Общее количество пицц
 
@@ -26,7 +28,7 @@ export const Home = () => {
       try {
         const response = await fetcher.get({
           categoryId,
-          sortType,
+          sort,
           asc,
           searchValue,
           currentPage,
@@ -47,7 +49,7 @@ export const Home = () => {
 
     getItems();
     window.scrollTo(0, 0);
-  }, [categoryId, sortType, asc, searchValue, currentPage]);
+  }, [categoryId, sort, asc, searchValue, currentPage]);
 
   // Рассчитываем количество страниц на клиенте
   const totalPages = Math.ceil(totalCount / itemsPerPage);
@@ -61,13 +63,8 @@ export const Home = () => {
   return (
     <>
       <div className="content__top">
-        <Categories value={categoryId} onChangeCategory={(i) => setCategoryId(i)} />
-        <Sort
-          value={sortType}
-          onChangeSort={(y) => setSortType(y)}
-          asc={asc}
-          onChangeAsc={(z) => setAsc(z)}
-        />
+        <Categories />
+        <Sort />
       </div>
       <h2 className="content__title">Все пиццы</h2>
       <div className="content__items">

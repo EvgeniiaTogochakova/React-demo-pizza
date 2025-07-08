@@ -1,4 +1,5 @@
-@import '../../scss/variables';
+@use 'sass:color';
+@use '../../scss/variables' as vars;
 
 .root {
   display: flex;
@@ -6,28 +7,29 @@
   list-style: none;
   padding: 0;
   gap: 8px;
+
   :global {
     li {
       margin: 0;
       a {
         display: block;
         padding: 8px 12px;
-        color: $black;
+        color: vars.$black;
         text-decoration: none;
         border-radius: 25px;
         
         &:hover {
-          background: rgba(lighten($background, 15%), 0.8);
+          background: rgba(color.adjust(vars.$background, $lightness: 15%), 0.8);
           cursor: pointer;
         }
       }
       &.selected a {
-        background: rgba(darken($background, 40%), 0.5);;
+        background: rgba(color.scale(vars.$background, $lightness: -40%), 0.5);
         color: white;
       }
       &.previous a,
       &.next a {
-        background: $background;
+        background: vars.$background;
       }
       &.disabled a {
         opacity: 0.3;
@@ -36,3 +38,42 @@
     }
   }
 }
+
+// @import '../../scss/variables';
+
+// .root {
+//   display: flex;
+//   justify-content: center;
+//   list-style: none;
+//   padding: 0;
+//   gap: 8px;
+//   :global {
+//     li {
+//       margin: 0;
+//       a {
+//         display: block;
+//         padding: 8px 12px;
+//         color: $black;
+//         text-decoration: none;
+//         border-radius: 25px;
+        
+//         &:hover {
+//           background: rgba(lighten($background, 15%), 0.8);
+//           cursor: pointer;
+//         }
+//       }
+//       &.selected a {
+//         background: rgba(darken($background, 40%), 0.5);;
+//         color: white;
+//       }
+//       &.previous a,
+//       &.next a {
+//         background: $background;
+//       }
+//       &.disabled a {
+//         opacity: 0.3;
+//         cursor: not-allowed;
+//       }
+//     }
+//   }
+// }

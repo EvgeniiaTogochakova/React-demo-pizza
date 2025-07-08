@@ -1,29 +1,24 @@
 import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { makeSort, toggleAsc } from '../redux/slices/filterSlice';
 
-function Sort({ value, onChangeSort, asc, onChangeAsc }) {
+const list = [
+  { name: 'популярности', sortProperty: 'rating' },
+  { name: 'цене', sortProperty: 'price' },
+  { name: 'алфавиту', sortProperty: 'title' },
+];
+
+function Sort() {
+  const dispatch = useDispatch();
+  const { sort, asc } = useSelector((state) => state.filter);
+
   const [open, setOpen] = React.useState(false);
 
-  // const [sortSelected, setSortSelected] = React.useState(0);
-  // const sortNames = ['популярности', 'цене', 'алфавиту'];
-  // const sortText = sortNames[value];
-
-  const list = [
-    { name: 'популярности', sortProperty: 'rating' },
-    { name: 'цене', sortProperty: 'price' },
-    { name: 'алфавиту', sortProperty: 'title' },
-  ];
-
-
-  // const sortNames=list.map(item=>item.name);
-
   const sortHandler = (object) => {
-    // setSortSelected(index);
-    onChangeSort(object);
+    dispatch(makeSort(object));
     setOpen(false);
   };
 
-  
-  
   return (
     <div className="sort">
       <div className="sort__label">
@@ -39,11 +34,12 @@ function Sort({ value, onChangeSort, asc, onChangeAsc }) {
           />
         </svg>
         <b>Сортировка&nbsp;по&nbsp;:</b>
-        {/* <span onClick={() => setOpen(!open)}>{sortText}</span> */}
-        <span onClick={() => setOpen(!open)}>{value.name}</span>
+        
+        <span onClick={() => setOpen(!open)}>{sort.name}</span>
         <span
           style={{ marginLeft: 10, color: 'black', fontSize: 24 }}
-          onClick={() => onChangeAsc(!asc)}>
+          // onClick={() => onChangeAsc(!asc)}>
+          onClick={() => dispatch(toggleAsc())}>
           {asc ? '↑' : '↓'}
         </span>
       </div>
@@ -51,14 +47,13 @@ function Sort({ value, onChangeSort, asc, onChangeAsc }) {
       {open && (
         <div className="sort__popup">
           <ul>
-            {/* {sortNames.map((item, i) => ( */}
             {list.map((obj, i) => (
               <li
                 key={i}
                 // onClick={() => sortHandler(i)}
                 onClick={() => sortHandler(obj)}
-                // className={sortSelected === i ? 'active' : ''}>
-                className={value.name === obj.name ? 'active' : ''}>
+                
+                className={sort.name === obj.name ? 'active' : ''}>
                 {/* {item} */}
                 {obj.name}
               </li>

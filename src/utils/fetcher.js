@@ -1,29 +1,7 @@
 import { API_URL } from '../config';
 
-// export const fetcher = {
-//   get: async ({ categoryId, sortType, asc, searchValue, currentPage }) => {
-//     try {
-//       const searchString = `${API_URL}?page=${currentPage}&limit=4&${
-//         categoryId > 0 ? `category=${categoryId}` : ''
-//       }&sortBy=${sortType.sortProperty}&order=${asc ? 'asc' : 'desc'}${
-//         searchValue ? `&search=${searchValue}` : ''
-//       }`;
-
-//       console.log(searchString);
-
-//       const response = await fetch(searchString);
-
-//       if (response.ok) {
-//         return await response.json();
-//       }
-//     } catch (error) {
-//       console.error('Error during GET request: ', error);
-//     }
-//   },
-// };
-
 export const fetcher = {
-  get: async ({ categoryId, sortType, asc, searchValue, currentPage, limit }) => {
+  get: async ({ categoryId, sort, asc, searchValue, currentPage, limit }) => {
     try {
       const url = new URL(API_URL);
 
@@ -36,9 +14,12 @@ export const fetcher = {
       if (searchValue) url.searchParams.append('title', searchValue);
       // Для mockAPI используем 'title' вместо 'search'
 
-      url.searchParams.append('sortBy', sortType.sortProperty);
+      // url.searchParams.append('sortBy', sortType.sortProperty);
+      url.searchParams.append('sortBy', sort.sortProperty);
 
       url.searchParams.append('order', asc ? 'asc' : 'desc');
+
+      console.log(url.toString());
 
       const response = await fetch(url.toString());
 
