@@ -4,7 +4,7 @@ import { makeCategoryId } from '../redux/slices/filterSlice';
 const categories = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
 
 function Categories() {
-  const { categoryId } = useSelector((state) => state.filter.categoryId);
+  const { categoryId } = useSelector((state) => state.filter);
   const dispatch = useDispatch();
 
   return (

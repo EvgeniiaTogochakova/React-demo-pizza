@@ -18,11 +18,13 @@
         background-color: darken(#f9f9f9, 2%);
       }
 
-      &:active {
+      &:active {               
+        // псевдокласс, который применяется только в момент клика на элемент (пока кнопка зажата)
         background-color: darken(#f9f9f9, 5%);
       }
 
       &.active {
+        // обычный класс
         background-color: #282828;
         color: #fff;
       }

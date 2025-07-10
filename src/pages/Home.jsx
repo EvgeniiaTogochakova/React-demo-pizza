@@ -12,14 +12,13 @@ import { SearchContext } from '../App';
 const itemsPerPage = 4;
 
 export const Home = () => {
-  const { categoryId, sort, asc } = useSelector((state) => state.filter);
+  const { categoryId, sort, asc, currentPage } = useSelector((state) => state.filter);
 
   const { searchValue } = React.useContext(SearchContext);
 
   const [pizzas, setPizzas] = React.useState([]);
   const [isLoading, setIsLoading] = React.useState(true);
 
-  const [currentPage, setCurrentPage] = React.useState(1);
   const [totalCount, setTotalCount] = React.useState(0); // Общее количество пицц
 
   React.useEffect(() => {
@@ -81,7 +80,7 @@ export const Home = () => {
           </div>
         )}
       </div>
-      <Pagination onChangePage={(number) => setCurrentPage(number)} pageCount={totalPages} />
+      <Pagination pageCount={totalPages} />
     </>
   );
 };
