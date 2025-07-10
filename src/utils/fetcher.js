@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { API_URL } from '../config';
 
 export const fetcher = {
@@ -14,17 +15,20 @@ export const fetcher = {
       if (searchValue) url.searchParams.append('title', searchValue);
       // Для mockAPI используем 'title' вместо 'search'
 
-      // url.searchParams.append('sortBy', sortType.sortProperty);
       url.searchParams.append('sortBy', sort.sortProperty);
 
       url.searchParams.append('order', asc ? 'asc' : 'desc');
 
       console.log(url.toString());
 
-      const response = await fetch(url.toString());
+      // const response = await fetch(url.toString());
+      const response = await axios.get(url.toString());
+    
 
-      if (response.ok) {
-        const items = await response.json();
+      // if (response.ok) {
+        if (response.status >= 200 && response.status < 300) {
+        // const items = await response.json();
+        const items=response.data;
 
         // Для mockAPI делаем дополнительный запрос для получения общего количества
         const countUrl = new URL(API_URL);
@@ -32,9 +36,11 @@ export const fetcher = {
 
         if (searchValue) countUrl.searchParams.append('title', searchValue);
 
-        const countResponse = await fetch(countUrl.toString());
+        // const countResponse = await fetch(countUrl.toString());
+        const countResponse = await axios.get(countUrl.toString());
 
-        const allItems = await countResponse.json();
+        // const allItems = await countResponse.json();
+        const allItems = countResponse.data;
 
         const totalCount = Array.isArray(allItems) ? allItems.length : 0;
 
