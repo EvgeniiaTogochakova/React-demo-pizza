@@ -23,10 +23,16 @@ export const filterSlice = createSlice({
     makeCurrentPage(state, action) {
       state.currentPage = action.payload;
     },
+    makeFilters(state, action) {
+      state.sort = action.payload.sort;
+      state.asc = JSON.parse(action.payload.asc);
+      state.currentPage = Number(action.payload.currentPage);
+      state.categoryId = Number(action.payload.categoryId);
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const { makeCategoryId, makeSort, toggleAsc, makeCurrentPage } = filterSlice.actions;
+export const { makeCategoryId, makeSort, toggleAsc, makeCurrentPage, makeFilters  } = filterSlice.actions;
 
 export default filterSlice.reducer;
