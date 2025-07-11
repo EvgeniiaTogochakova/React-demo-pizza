@@ -12,6 +12,7 @@ function Sort() {
   const dispatch = useDispatch();
   const { sort, asc } = useSelector((state) => state.filter);
 
+  const sortRef = React.useRef(null);
   const [open, setOpen] = React.useState(false);
 
   const sortHandler = (object) => {
@@ -19,8 +20,19 @@ function Sort() {
     setOpen(false);
   };
 
+  React.useEffect(() => {
+    const popupCloser = (event) => {
+      if (!event.composedPath().includes(sortRef.current)) {
+        setOpen(false);
+      }
+    };
+    document.body.addEventListener('click', popupCloser);
+
+    return () => document.body.removeEventListener('click', popupCloser);
+  }, []);
+
   return (
-    <div className="sort">
+    <div ref={sortRef} className="sort">
       <div className="sort__label">
         <svg
           width="10"
@@ -34,7 +46,7 @@ function Sort() {
           />
         </svg>
         <b>Сортировка&nbsp;по&nbsp;:</b>
-        
+
         <span onClick={() => setOpen(!open)}>{sort.name}</span>
         <span
           style={{ marginLeft: 10, color: 'black', fontSize: 24 }}
@@ -52,7 +64,6 @@ function Sort() {
                 key={i}
                 // onClick={() => sortHandler(i)}
                 onClick={() => sortHandler(obj)}
-                
                 className={sort.name === obj.name ? 'active' : ''}>
                 {/* {item} */}
                 {obj.name}
