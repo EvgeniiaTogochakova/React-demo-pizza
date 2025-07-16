@@ -7,10 +7,10 @@ import Categories from '../components/Categories';
 import Sort, { list } from '../components/Sort';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import PizzaBlock from '../components/PizzaBlock';
-import { fetcher } from '../utils/fetcher';
 import Pagination from '../components/Pagination';
 import { SearchContext } from '../App';
-import { makeFilters } from '../redux/slices/filterSlice';
+import { makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
+import { fetchPizzas } from '../redux/slices/pizzasSlice';
 
 const itemsPerPage = 4;
 
@@ -22,14 +22,13 @@ export const Home = () => {
 
   const isSearch = useRef(false);
 
+  const { items, totalCount, isLoading, error } = useSelector((state) => state.pizzas);
+
   const { categoryId, sort, asc, currentPage } = useSelector((state) => state.filter);
 
   const { searchValue } = React.useContext(SearchContext);
 
-  const [pizzas, setPizzas] = React.useState([]);
-  const [isLoading, setIsLoading] = React.useState(true);
-
-  const [totalCount, setTotalCount] = React.useState(0); // Общее количество пицц
+  const prevFilters = React.useRef({ categoryId, searchValue });
 
   // оценивает, стоит ли изменять данные в хранилище
   React.useEffect(() => {
@@ -47,29 +46,25 @@ export const Home = () => {
   // тут идет запрос на бэкенд
   React.useEffect(() => {
     window.scrollTo(0, 0);
+    // Определяем, изменились ли критические фильтры (категория/поиск)
+    const criticalFiltersChanged =
+      prevFilters.current.categoryId !== categoryId ||
+      prevFilters.current.searchValue !== searchValue;
 
+    // Если это не первый рендер и критичные фильтры изменились - сбрасываем страницу
+    if (isMounted.current && criticalFiltersChanged) {
+      dispatch(makeCurrentPage(1));
+    }
     const getItems = async () => {
-      setIsLoading(true);
-      try {
-        const response = await fetcher.get({
-          categoryId,
-          sort,
-          asc,
-          searchValue,
-          currentPage,
-          limit: itemsPerPage,
-        });
-
-        setPizzas(response.items);
-        setTotalCount(response.totalCount);
-      } catch (error) {
-        // Дополнительная страховка (если вдруг даже fetcher не справится с ошибкой)
-        setPizzas([]);
-        setTotalCount(0);
-        console.error('Home useEffect error:', error);
-      } finally {
-        setIsLoading(false);
-      }
+      const params = {
+        categoryId,
+        sort,
+        asc,
+        searchValue,
+        currentPage,
+        limit: itemsPerPage,
+      };
+      dispatch(fetchPizzas(params));
     };
 
     if (!isSearch.current) {
@@ -99,9 +94,7 @@ export const Home = () => {
 
   const skeletons = [...new Array(6)].map((_, i) => <Skeleton key={i} />);
 
-  const renderedPizzas = pizzas
-    // .filter((item) => item.title.toLowerCase().includes(searchValue.toLowerCase()))
-    .map((pizzaObj) => <PizzaBlock key={pizzaObj.id} {...pizzaObj} />);
+  const renderedPizzas = items.map((pizzaObj) => <PizzaBlock key={pizzaObj.id} {...pizzaObj} />);
 
   return (
     <>
@@ -110,17 +103,16 @@ export const Home = () => {
         <Sort />
       </div>
       <h2 className="content__title">Все пиццы</h2>
+      {error && <p className="content__error--info">{error}</p>}
       <div className="content__items">
         {isLoading ? (
           skeletons
         ) : renderedPizzas.length > 0 ? (
           renderedPizzas
         ) : (
-          <div style={{ color: 'orangered', font: 20, textAlign: 'center' }}>
+          <div className="content__error--info">
             Ничего&nbsp;не&nbsp;найдено&nbsp;по&nbsp;запросу{' '}
-            <span style={{ borderRadius: 25, border: '2px solid red', padding: 4 }}>
-              {searchValue ? `'${searchValue}'` : ''}
-            </span>
+            <span>{searchValue ? `'${searchValue}'` : ''}</span>
           </div>
         )}
       </div>
