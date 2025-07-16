@@ -8,7 +8,6 @@ import Sort, { list } from '../components/Sort';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import PizzaBlock from '../components/PizzaBlock';
 import Pagination from '../components/Pagination';
-import { SearchContext } from '../App';
 import { makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
 
@@ -26,7 +25,7 @@ export const Home = () => {
 
   const { categoryId, sort, asc, currentPage } = useSelector((state) => state.filter);
 
-  const { searchValue } = React.useContext(SearchContext);
+  const { searchValue } = useSelector((state) => state.search);
 
   const prevFilters = React.useRef({ categoryId, searchValue });
 

@@ -1,22 +1,23 @@
 import React from 'react';
 import debounce from 'lodash.debounce';
 import styles from './Search.module.scss';
-import { SearchContext } from '../../App';
+import { useDispatch } from 'react-redux';
+import { makeSearchValue } from '../../redux/slices/searchSlice';
 
 function Search() {
+  const dispatch=useDispatch();
   const [value, setValue] = React.useState('');
-  const { setSearchValue } = React.useContext(SearchContext);
   const inputRef = React.useRef(null);
 
   const onClickClear = () => {
     setValue('');
-    setSearchValue('');
+    dispatch(makeSearchValue(''));
     inputRef.current.focus();
   };
 
   const updateSearchValue=React.useCallback(
     debounce((str)=>{
-      setSearchValue(str);
+      dispatch(makeSearchValue(str));
     },1000), []);
 
   const onChangeInput = (event) => {
