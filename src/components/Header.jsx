@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import {useSelector,useDispatch} from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import Search from './Search';
+import { selectCart } from '../redux/slices/cartSlice';
 
 function Header() {
-  const {totalPrice,items}=useSelector((state)=>state.cart);
+  const {totalPrice,items}=useSelector(selectCart);
   const dispatch = useDispatch();
   const quantity=items.reduce((sum, item)=>item.count+sum,0)
 
