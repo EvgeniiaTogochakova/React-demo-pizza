@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import qs from 'qs';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
 import Categories from '../components/Categories';
@@ -93,7 +93,11 @@ export const Home = () => {
 
   const skeletons = [...new Array(6)].map((_, i) => <Skeleton key={i} />);
 
-  const renderedPizzas = items.map((pizzaObj) => <PizzaBlock key={pizzaObj.id} {...pizzaObj} />);
+  const renderedPizzas = items.map((pizzaObj) => (
+    <Link to={`/pizzas/${pizzaObj.id}`} style={{ display: 'block' }}>
+      <PizzaBlock key={pizzaObj.id} {...pizzaObj} />
+    </Link>
+  ));
 
   return (
     <>

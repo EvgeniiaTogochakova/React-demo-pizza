@@ -7,6 +7,11 @@ body {
   background-color: $background;
 }
 
+.center{
+  text-align: center;
+  justify-items:center;
+}
+
 .wrapper {
   --side-padding: 16px;
 

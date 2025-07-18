@@ -11,7 +11,7 @@ function PizzaBlock({ id, title, price, imageUrl, sizes, types, category, rating
   const addedCount = cartItem ? cartItem.count : 0;
 
   const [sizePizza, setSizePizza] = React.useState(0);
-  
+
   const [doughChoice, setDoughChoice] = React.useState(0);
 
   const choiceHandle = (index, setData) => {

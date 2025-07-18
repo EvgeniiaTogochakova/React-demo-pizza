@@ -1,0 +1,67 @@
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+import { clearIdError, fetchPizzaOne, makeIdError } from '../redux/slices/pizzaOneSlice';
+import PizzaBlock from '../components/PizzaBlock';
+import { Skeleton } from '../components/PizzaBlock/Skeleton';
+import { isValidId } from '../utils/validate';
+
+function FullPizza() {
+  const dispatch = useDispatch();
+  const { id } = useParams();
+  const { item, isLoading, error, idError } = useSelector((state) => state.pizzaOne);
+
+  console.log('ID from URL:', id);
+  console.log('Current item:', item);
+
+  React.useEffect(() => {
+    if (!isValidId(id)) {
+      dispatch(makeIdError('Некорректный ID пиццы'));
+      return;
+    }
+    dispatch(clearIdError());
+    console.log('Dispatching fetchPizzaOne with id:', id);
+    dispatch(fetchPizzaOne(id));
+  }, [id, dispatch]);
+
+
+  if (idError) {
+    return (
+      <div className="container center content__error--info" style={{ margin: '100px auto' }}>
+        {idError}
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="container center">
+        <Skeleton />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container center content__error--info" style={{ margin: '100px auto' }}>
+        Ошибка: {error}
+      </div>
+    );
+  }
+
+  if (!item) {
+    return (
+      <div className="container center content__error--info" style={{ margin: '100px auto' }}>
+        Пицца не найдена
+      </div>
+    );
+  }
+
+  return (
+    <div className="container center">
+      <PizzaBlock {...item} />
+    </div>
+  );
+}
+
+export default FullPizza;

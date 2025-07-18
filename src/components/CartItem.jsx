@@ -30,6 +30,7 @@ function CartItem(obj) {
       </div>
       <div className="cart__item-count">
         <div
+          
           className="button button--outline button--circle cart__item-count-minus"
           onClick={() => dispatch(deleteProductFromCart(id))}>
           <svg
@@ -50,6 +51,7 @@ function CartItem(obj) {
         </div>
         <b>{count}</b>
         <div
+          
           className="button button--outline button--circle cart__item-count-plus"
           onClick={() => dispatch(addProductToCart(obj))}>
           <svg

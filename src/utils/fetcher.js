@@ -71,4 +71,27 @@ export const fetcher = {
       throw Error('Сервер недоступен'); // вариант, когда заработает createAsyncThunk и не понадобятся предыдущие две строчки
     }
   },
+  
+
+  getOne: async (id) => {
+    try {
+      const url = new URL(`${API_URL}/${id}`); // Проверьте API_URL!
+      console.log(url.toString());
+      
+      const response = await api.get(url.toString());
+
+      if (response.status === 404) {
+        console.log('Статус ответа 404');
+        return null; // Чётко обозначаем отсутствие данных
+      }
+
+      if (response.data) {
+        return response.data;
+      }
+
+    } catch (error) {
+      console.error('Ошибка сервера в fetcher.getOne:', error);
+      throw Error('Данные не получены'); // Перебрасываем ошибку для createAsyncThunk
+    }
+  },
 };
