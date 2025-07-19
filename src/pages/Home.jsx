@@ -93,11 +93,7 @@ export const Home = () => {
 
   const skeletons = [...new Array(6)].map((_, i) => <Skeleton key={i} />);
 
-  const renderedPizzas = items.map((pizzaObj) => (
-    <Link to={`/pizzas/${pizzaObj.id}`} style={{ display: 'block' }}>
-      <PizzaBlock key={pizzaObj.id} {...pizzaObj} />
-    </Link>
-  ));
+  const renderedPizzas = items.map((pizzaObj) => <PizzaBlock key={pizzaObj.id} {...pizzaObj} />);
 
   return (
     <>

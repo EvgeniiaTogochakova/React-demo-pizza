@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { clearIdError, fetchPizzaOne, makeIdError } from '../redux/slices/pizzaOneSlice';
 import PizzaBlock from '../components/PizzaBlock';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
@@ -8,6 +8,7 @@ import { isValidId } from '../utils/validate';
 
 function FullPizza() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { id } = useParams();
   const { item, isLoading, error, idError } = useSelector((state) => state.pizzaOne);
 
@@ -24,6 +25,12 @@ function FullPizza() {
     dispatch(fetchPizzaOne(id));
   }, [id, dispatch]);
 
+  React.useEffect(() => {
+    if (error || !item || idError) {
+      const timer = setTimeout(() => navigate('/'), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [error, item, idError, navigate]);
 
   if (idError) {
     return (
