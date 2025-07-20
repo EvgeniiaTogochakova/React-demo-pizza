@@ -1,27 +1,46 @@
 import axios from 'axios';
 import { API_URL } from '../config';
+import { IPizzaItem } from '../redux/slices/pizzaOneSlice';
+
+interface IFetcherGetParams {
+  categoryId: number;
+  sort: {
+    name: string;
+    sortProperty: string;
+  };
+  asc: boolean;
+  searchValue: string;
+  currentPage: number;
+  limit: number;
+}
+
+interface IApiResponse {
+  items: IPizzaItem[];
+  totalCount: number;
+}
 
 // Создаем кастомный экземпляр Axios с настройками
 const api = axios.create({
-  validateStatus: function(status) {
+  validateStatus: function (status) {
     // Разрешаем:
     // - Успешные статусы (200-299)
     // - 404 (Not Found) - для случаев "пицца не найдена"
     return (status >= 200 && status < 300) || status === 404;
-  }
+  },
 });
 
-
 export const fetcher = {
-  get: async ({ categoryId, sort, asc, searchValue, currentPage, limit }) => {
+  get: async (params: IFetcherGetParams): Promise<IApiResponse> => {
     try {
       const url = new URL(API_URL);
 
-      // Параметры запроса для mockAPI
-      url.searchParams.append('page', currentPage);
-      url.searchParams.append('limit', limit);
+      const { categoryId, sort, asc, searchValue, currentPage, limit } = params;
 
-      if (categoryId > 0) url.searchParams.append('category', categoryId);
+      // Параметры запроса для mockAPI
+      url.searchParams.append('page', String(currentPage));
+      url.searchParams.append('limit', String(limit));
+
+      if (categoryId > 0) url.searchParams.append('category', String(categoryId));
 
       if (searchValue) url.searchParams.append('title', searchValue);
       // Для mockAPI используем 'title' вместо 'search'
@@ -42,7 +61,7 @@ export const fetcher = {
 
         // Для mockAPI делаем дополнительный запрос для получения общего количества
         const countUrl = new URL(API_URL);
-        if (categoryId > 0) countUrl.searchParams.append('category', categoryId);
+        if (categoryId > 0) countUrl.searchParams.append('category', String(categoryId));
 
         if (searchValue) countUrl.searchParams.append('title', searchValue);
 
@@ -56,39 +75,31 @@ export const fetcher = {
 
         console.log(items, totalCount);
 
+        console.log('Успешно получены данные');
         return {
           items,
           totalCount,
         };
-      } else if (response.status === 404) {
-        console.log('Проверка else if');
-        return { items: [], totalCount: 0 };
       }
+
+      console.log('Все остальные случаи, включая 404');
+      return { items: [], totalCount: 0 };
     } catch (error) {
-      console.log('Проверка catch error');
+      console.log('Произошла error');
       // console.error('FETCHER ERROR:', error);
       // return { items: [], totalCount: 0 };
       throw Error('Сервер недоступен'); // вариант, когда заработает createAsyncThunk и не понадобятся предыдущие две строчки
     }
   },
-  
 
-  getOne: async (id) => {
+  getOne: async (id: string): Promise<IPizzaItem | null> => {
     try {
-      const url = new URL(`${API_URL}/${id}`); // Проверьте API_URL!
+      const url = new URL(`${API_URL}/${id}`);
       console.log(url.toString());
-      
+
       const response = await api.get(url.toString());
 
-      if (response.status === 404) {
-        console.log('Статус ответа 404');
-        return null; // Чётко обозначаем отсутствие данных
-      }
-
-      if (response.data) {
-        return response.data;
-      }
-
+      return response.status===404? null: response.data;
     } catch (error) {
       console.error('Ошибка сервера в fetcher.getOne:', error);
       throw Error('Данные не получены'); // Перебрасываем ошибку для createAsyncThunk

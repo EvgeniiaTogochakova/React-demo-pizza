@@ -1,21 +1,27 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { clearIdError, fetchPizzaOne, makeIdError } from '../redux/slices/pizzaOneSlice';
 import PizzaBlock from '../components/PizzaBlock';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import { isValidId } from '../utils/validate';
+import { AppDispatch, RootState } from '../redux/store';
 
-function FullPizza() {
-  const dispatch = useDispatch();
+function FullPizza(): JSX.Element {
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const { id } = useParams();
-  const { item, isLoading, error, idError } = useSelector((state) => state.pizzaOne);
+  const { id } = useParams(); // Явно указываем тип параметра
+  const { item, isLoading, error, idError } = useSelector((state: RootState) => state.pizzaOne);
 
   console.log('ID from URL:', id);
   console.log('Current item:', item);
 
   React.useEffect(() => {
+    if (!id) {
+      dispatch(makeIdError('ID не указан'));
+      return;
+    }
+
     if (!isValidId(id)) {
       dispatch(makeIdError('Некорректный ID пиццы'));
       return;

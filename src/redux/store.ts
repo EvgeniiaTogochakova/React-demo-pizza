@@ -8,3 +8,6 @@ import pizzaOne from './slices/pizzaOneSlice'
 export const store = configureStore({
   reducer: { filter, cart, pizzas, search, pizzaOne },
 });
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

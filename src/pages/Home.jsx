@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import qs from 'qs';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { useDispatch, useSelector } from 'react-redux';
 import Categories from '../components/Categories';
@@ -63,6 +63,7 @@ export const Home = () => {
         currentPage,
         limit: itemsPerPage,
       };
+      console.log(params);
       dispatch(fetchPizzas(params));
     };
 
