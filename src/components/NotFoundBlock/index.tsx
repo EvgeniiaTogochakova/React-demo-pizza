@@ -1,6 +1,7 @@
+import { JSX } from 'react';
 import styles from './NotFoundBlock.module.scss'
 
-function NotFoundBlock() {
+function NotFoundBlock():JSX.Element {
   return (
     <div className={styles.root}>
       <h1>

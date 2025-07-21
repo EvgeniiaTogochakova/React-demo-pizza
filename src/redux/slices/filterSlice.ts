@@ -1,6 +1,26 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-const initialState = {
+export interface ISort{
+  name: string,
+  sortProperty: string,
+}
+
+interface IFilterState{
+  categoryId: number;
+  sort:ISort;
+  asc: boolean;
+  currentPage: number;
+}
+
+// Для типизации action.payload в makeFilters
+export interface IFiltersPayload {
+  sort: ISort;
+  asc: string; 
+  currentPage: string;
+  categoryId: string;
+}
+
+const initialState:IFilterState = {
   categoryId: 0,
   sort: { name: 'популярности', sortProperty: 'rating' },
   asc: false,
@@ -11,19 +31,19 @@ export const filterSlice = createSlice({
   name: 'filter',
   initialState,
   reducers: {
-    makeCategoryId(state, action) {
+    makeCategoryId(state, action:PayloadAction<number>) {
       state.categoryId = action.payload;
     },
-    makeSort(state, action) {
+    makeSort(state, action:PayloadAction<ISort>) {
       state.sort = action.payload;
     },
     toggleAsc(state) {
       state.asc = !state.asc;
     },
-    makeCurrentPage(state, action) {
+    makeCurrentPage(state, action:PayloadAction<number>) {
       state.currentPage = action.payload;
     },
-    makeFilters(state, action) {
+    makeFilters(state, action:PayloadAction<IFiltersPayload>) {
       state.sort = action.payload.sort;
       state.asc = JSON.parse(action.payload.asc);
       state.currentPage = Number(action.payload.currentPage);

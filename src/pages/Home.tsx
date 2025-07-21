@@ -8,25 +8,25 @@ import Sort, { list } from '../components/Sort';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import PizzaBlock from '../components/PizzaBlock';
 import Pagination from '../components/Pagination';
-import { makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
+import { IFiltersPayload, makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
-import { RootState,AppDispatch } from '../redux/store';
+import { RootState, AppDispatch } from '../redux/store';
 
 const itemsPerPage = 4;
 
-export const Home:React.FC = () => {
+export const Home: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
-  const isMounted = useRef(false);
+  const isMounted = useRef<Boolean>(false);
 
-  const isSearch = useRef(false);
+  const isSearch = useRef<Boolean>(false);
 
-  const { items, totalCount, isLoading, error } = useSelector((state:RootState) => state.pizzas);
+  const { items, totalCount, isLoading, error } = useSelector((state: RootState) => state.pizzas);
 
-  const { categoryId, sort, asc, currentPage } = useSelector((state:RootState) => state.filter);
+  const { categoryId, sort, asc, currentPage } = useSelector((state: RootState) => state.filter);
 
-  const { searchValue } = useSelector((state:RootState) => state.search);
+  const { searchValue } = useSelector((state: RootState) => state.search);
 
   const prevFilters = React.useRef({ categoryId, searchValue });
 
@@ -35,9 +35,12 @@ export const Home:React.FC = () => {
     if (window.location.search) {
       const params = qs.parse(window.location.search.substring(1));
 
-      const sort = list.find((obj) => obj.sortProperty === params.sort);
+      const sort = list.find((obj) => obj.sortProperty === params.sort) || {
+        name: 'популярности',
+        sortProperty: 'rating',
+      };
 
-      dispatch(makeFilters({ ...params, sort }));
+      dispatch(makeFilters({ ...params, sort } as IFiltersPayload));
 
       isSearch.current = true;
     }

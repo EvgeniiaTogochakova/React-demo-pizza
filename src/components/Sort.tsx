@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { ChangeEvent, JSX } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { makeSort, toggleAsc } from '../redux/slices/filterSlice';
+import { ISort, makeSort, toggleAsc } from '../redux/slices/filterSlice';
+import { AppDispatch, RootState } from '../redux/store';
 
 export const list = [
   { name: 'популярности', sortProperty: 'rating' },
@@ -8,21 +9,21 @@ export const list = [
   { name: 'алфавиту', sortProperty: 'title' },
 ];
 
-function Sort() {
-  const dispatch = useDispatch();
-  const { sort, asc } = useSelector((state) => state.filter);
+function Sort(): JSX.Element {
+  const dispatch = useDispatch<AppDispatch>();
+  const { sort, asc } = useSelector((state: RootState) => state.filter);
 
-  const sortRef = React.useRef(null);
+  const sortRef = React.useRef<HTMLDivElement>(null);
   const [open, setOpen] = React.useState(false);
 
-  const sortHandler = (object) => {
+  const sortHandler = (object: ISort) => {
     dispatch(makeSort(object));
     setOpen(false);
   };
 
   React.useEffect(() => {
-    const popupCloser = (event) => {
-      if (!event.composedPath().includes(sortRef.current)) {
+    const popupCloser = (event: MouseEvent) => {
+      if (sortRef.current && !event.composedPath().includes(sortRef.current)) {
         setOpen(false);
       }
     };
