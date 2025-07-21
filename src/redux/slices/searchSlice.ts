@@ -1,7 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = {
-  searchValue:'',
+interface ISearchState {
+  searchValue: string;
+}
+
+const initialState:ISearchState = {
+  searchValue: '',
 };
 
 export const searchSlice = createSlice({
@@ -9,7 +13,7 @@ export const searchSlice = createSlice({
   initialState,
   reducers: {
     makeSearchValue(state, action) {
-      state.searchValue=action.payload;
+      state.searchValue = action.payload;
     },
   },
 });

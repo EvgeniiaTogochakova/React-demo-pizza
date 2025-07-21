@@ -57,19 +57,9 @@
 // export default pizzaOneSlice.reducer;
 
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { fetcher } from '../../utils/fetcher';
+import { fetcher, IPizzaItem } from '../../utils/fetcher';
 
-// 1. Интерфейс пиццы
-export interface IPizzaItem {
-  id: string;
-  title: string;
-  price: number;
-  imageUrl: string;
-  types: number[];
-  sizes: number[];
-  category: number;
-  rating: number;
-}
+// 1. Интерфейс пиццы - смотри fetcher.ts
 
 // 2. Состояние слайса
 interface IPizzaOneState {
@@ -94,7 +84,7 @@ export const fetchPizzaOne = createAsyncThunk<
   {
     rejectValue: string; // Тип ошибки
   }
->('pizza/fetchPizzaOne', async (id: string, { rejectWithValue }) => {
+>('pizza/fetchPizzaOne', async (id, { rejectWithValue }) => {
   try {
     const pizza = await fetcher.getOne(id);
     console.log('Вызван fetchPizzaOne');

@@ -10,22 +10,23 @@ import PizzaBlock from '../components/PizzaBlock';
 import Pagination from '../components/Pagination';
 import { makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
+import { RootState,AppDispatch } from '../redux/store';
 
 const itemsPerPage = 4;
 
-export const Home = () => {
+export const Home:React.FC = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const isMounted = useRef(false);
 
   const isSearch = useRef(false);
 
-  const { items, totalCount, isLoading, error } = useSelector((state) => state.pizzas);
+  const { items, totalCount, isLoading, error } = useSelector((state:RootState) => state.pizzas);
 
-  const { categoryId, sort, asc, currentPage } = useSelector((state) => state.filter);
+  const { categoryId, sort, asc, currentPage } = useSelector((state:RootState) => state.filter);
 
-  const { searchValue } = useSelector((state) => state.search);
+  const { searchValue } = useSelector((state:RootState) => state.search);
 
   const prevFilters = React.useRef({ categoryId, searchValue });
 
@@ -63,7 +64,7 @@ export const Home = () => {
         currentPage,
         limit: itemsPerPage,
       };
-      console.log(params);
+      console.log('params из getItems', params);
       dispatch(fetchPizzas(params));
     };
 

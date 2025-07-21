@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { API_URL } from '../config';
-import { IPizzaItem } from '../redux/slices/pizzaOneSlice';
 
-interface IFetcherGetParams {
+
+export interface IFetcherGetParams {
   categoryId: number;
   sort: {
     name: string;
@@ -14,10 +14,22 @@ interface IFetcherGetParams {
   limit: number;
 }
 
-interface IApiResponse {
+export interface IApiResponse {
   items: IPizzaItem[];
   totalCount: number;
 }
+
+export interface IPizzaItem {
+  id: string;
+  title: string;
+  price: number;
+  imageUrl: string;
+  types: number[];
+  sizes: number[];
+  category: number;
+  rating: number;
+}
+
 
 // Создаем кастомный экземпляр Axios с настройками
 const api = axios.create({
@@ -85,7 +97,7 @@ export const fetcher = {
       console.log('Все остальные случаи, включая 404');
       return { items: [], totalCount: 0 };
     } catch (error) {
-      console.log('Произошла error');
+      console.error('Произошла ошибка в fetcher.get', error);
       // console.error('FETCHER ERROR:', error);
       // return { items: [], totalCount: 0 };
       throw Error('Сервер недоступен'); // вариант, когда заработает createAsyncThunk и не понадобятся предыдущие две строчки
@@ -101,7 +113,7 @@ export const fetcher = {
 
       return response.status===404? null: response.data;
     } catch (error) {
-      console.error('Ошибка сервера в fetcher.getOne:', error);
+      console.error('Ошибка сервера в fetcher.getOne', error);
       throw Error('Данные не получены'); // Перебрасываем ошибку для createAsyncThunk
     }
   },

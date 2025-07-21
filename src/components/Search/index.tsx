@@ -7,20 +7,20 @@ import { makeSearchValue } from '../../redux/slices/searchSlice';
 function Search() {
   const dispatch=useDispatch();
   const [value, setValue] = React.useState('');
-  const inputRef = React.useRef(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   const onClickClear = () => {
     setValue('');
     dispatch(makeSearchValue(''));
-    inputRef.current.focus();
+    inputRef.current?.focus();
   };
 
   const updateSearchValue=React.useCallback(
-    debounce((str)=>{
+    debounce((str:string)=>{
       dispatch(makeSearchValue(str));
-    },1000), []);
+    },1000), [dispatch]);
 
-  const onChangeInput = (event) => {
+  const onChangeInput = (event:React.ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value);
     updateSearchValue(event.target.value);
   };
