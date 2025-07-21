@@ -3,8 +3,9 @@ import { useSelector} from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import Search from './Search';
 import { selectCart } from '../redux/slices/cartSlice';
+import { JSX } from 'react';
 
-function Header() {
+function Header():JSX.Element {
   const { totalPrice, items } = useSelector(selectCart);
   const quantity = items.reduce((sum, item) => item.count + sum, 0);
   const { pathname } = useLocation();

@@ -1,21 +1,27 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addProductToCart, selectCartItemById } from '../../redux/slices/cartSlice';
 import { Link } from 'react-router-dom';
+import { AppDispatch } from '../../redux/store';
+import { IPizzaItem } from '../../utils/fetcher';
 
 const doughType = ['тонкое', 'традиционное'];
 
-function PizzaBlock({ id, title, price, imageUrl, sizes, types, category, rating }) {
-  const dispatch = useDispatch();
+function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
+
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { id, title, price, imageUrl, sizes, types, category, rating } = PizzaBlockItem;
   // const cartItem = useSelector((state) => state.cart.items.find((obj) => obj.id === id));
   const cartItem = useSelector(selectCartItemById(id));
+  
   const addedCount = cartItem ? cartItem.count : 0;
 
-  const [sizePizza, setSizePizza] = React.useState(0);
+  const [sizePizza, setSizePizza] = React.useState<number>(0);
 
-  const [doughChoice, setDoughChoice] = React.useState(0);
+  const [doughChoice, setDoughChoice] = React.useState<number>(0);
 
-  const choiceHandle = (index, setData) => {
+  const choiceHandle = <T,>(index: T, setData: React.Dispatch<React.SetStateAction<T>>) => {
     setData(index);
   };
 
@@ -33,7 +39,7 @@ function PizzaBlock({ id, title, price, imageUrl, sizes, types, category, rating
 
   return (
     <div className="pizza-block">
-      <Link to={`/pizzas/${id}`} style={{display:"block"}}>
+      <Link to={`/pizzas/${id}`} style={{ display: 'block' }}>
         <img className="pizza-block__image" src={imageUrl} alt="Pizza" />
         <h4 className="pizza-block__title">
           {title}К{category},Р{rating}
