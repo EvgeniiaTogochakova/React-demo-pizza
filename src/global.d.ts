@@ -2,3 +2,9 @@ declare module '*.module.scss' {
   const classes: { [key: string]: string };
   export default classes;
 }
+
+// импорт изображений как строк
+declare module '*.png' {                           
+  const value: string;
+  export default value;
+}

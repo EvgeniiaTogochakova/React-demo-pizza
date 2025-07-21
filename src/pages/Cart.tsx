@@ -3,10 +3,13 @@ import CartItem from '../components/CartItem';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearCart, selectCart } from '../redux/slices/cartSlice';
 import CartEmpty from '../components/CartEmpty';
+import { AppDispatch } from '../redux/store';
+import { JSX } from 'react';
 
-function Cart() {
-  const dispatch = useDispatch();
+function Cart():JSX.Element {
+  const dispatch = useDispatch<AppDispatch>();
   const { items, totalPrice } = useSelector(selectCart);
+  console.log('товары в корзине', items);
   const quantity = items.reduce((sum, item) => item.count + sum, 0);
 
   const ConfirmAndClearCart = () => {
@@ -15,8 +18,8 @@ function Cart() {
     }
   };
 
-  if (!totalPrice){
-    return <CartEmpty />
+  if (!totalPrice) {
+    return <CartEmpty />;
   }
 
   return (

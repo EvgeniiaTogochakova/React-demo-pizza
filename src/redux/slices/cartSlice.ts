@@ -1,6 +1,22 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { RootState } from '../store';
 
-const initialState = {
+export interface ICartItem{
+  count: number;
+  id: string;
+  imageUrl: string;
+  price: number;
+  size:number;
+  title: string;
+  type: string;
+}
+
+interface ICartState{
+  totalPrice: number;
+  items: ICartItem[];
+}
+
+const initialState:ICartState = {
   totalPrice: 0,
   items: [],
 };
@@ -51,9 +67,9 @@ export const cartSlice = createSlice({
   },
 });
 
-export const selectCart = (state) => state.cart;
+export const selectCart = (state:RootState) => state.cart;
 
-export const selectCartItemById = (id) => (state) => state.cart.items.find((obj) => obj.id === id);
+export const selectCartItemById = (id:string) => (state:RootState) => state.cart.items.find((obj) => obj.id === id);
 
 // Action creators are generated for each case reducer function
 export const { addProductToCart, deleteProductFromCart, removeAllPizzasById, clearCart } =

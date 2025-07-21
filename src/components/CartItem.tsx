@@ -2,14 +2,17 @@ import { useDispatch } from 'react-redux';
 import {
   addProductToCart,
   deleteProductFromCart,
+  ICartItem,
   removeAllPizzasById,
 } from '../redux/slices/cartSlice';
+import { AppDispatch } from '../redux/store';
+import { JSX } from 'react';
 
 // function CartItem({ id, title, price, imageUrl, type, size, count }) {
-function CartItem(obj) {
+function CartItem(obj: ICartItem): JSX.Element {
   const { id, title, price, imageUrl, type, size, count } = obj;
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const confirmAndRemoveAllPizzasById = () => {
     if (window.confirm(`Ты действительно хочешь удалить пиццу ${title} из корзины?`)) {
@@ -30,7 +33,6 @@ function CartItem(obj) {
       </div>
       <div className="cart__item-count">
         <div
-          
           className="button button--outline button--circle cart__item-count-minus"
           onClick={() => dispatch(deleteProductFromCart(id))}>
           <svg
@@ -51,7 +53,6 @@ function CartItem(obj) {
         </div>
         <b>{count}</b>
         <div
-          
           className="button button--outline button--circle cart__item-count-plus"
           onClick={() => dispatch(addProductToCart(obj))}>
           <svg
