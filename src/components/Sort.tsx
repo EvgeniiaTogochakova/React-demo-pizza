@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { ISort, makeSort, toggleAsc } from '../redux/slices/filterSlice';
 import { AppDispatch, RootState } from '../redux/store';
 
-export const list = [
+export const list: ISort[] = [
   { name: 'популярности', sortProperty: 'rating' },
   { name: 'цене', sortProperty: 'price' },
   { name: 'алфавиту', sortProperty: 'title' },

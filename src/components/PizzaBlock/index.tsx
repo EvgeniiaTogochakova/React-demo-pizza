@@ -5,25 +5,28 @@ import { Link } from 'react-router-dom';
 import { AppDispatch } from '../../redux/store';
 import { IPizzaItem } from '../../utils/fetcher';
 
-const doughType = ['тонкое', 'традиционное'];
+const doughType: string[] = ['тонкое', 'традиционное'];
+
+const choiceHandle = <T,>(index: T, setData: (index: T) => void) => {
+  setData(index);
+};
 
 function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
-
   const dispatch = useDispatch<AppDispatch>();
 
   const { id, title, price, imageUrl, sizes, types, category, rating } = PizzaBlockItem;
   // const cartItem = useSelector((state) => state.cart.items.find((obj) => obj.id === id));
   const cartItem = useSelector(selectCartItemById(id));
-  
+
   const addedCount = cartItem ? cartItem.count : 0;
 
   const [sizePizza, setSizePizza] = React.useState<number>(0);
 
   const [doughChoice, setDoughChoice] = React.useState<number>(0);
 
-  const choiceHandle = <T,>(index: T, setData: React.Dispatch<React.SetStateAction<T>>) => {
-    setData(index);
-  };
+  // const choiceHandle = <T,>(index: T, setData: React.Dispatch<React.SetStateAction<T>>) => {
+  //   setData(index);
+  // };
 
   const onClickAdd = () => {
     const item = {

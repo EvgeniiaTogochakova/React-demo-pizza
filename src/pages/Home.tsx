@@ -1,14 +1,13 @@
 import React, { useRef } from 'react';
 import qs from 'qs';
 import { useNavigate } from 'react-router-dom';
-
 import { useDispatch, useSelector } from 'react-redux';
 import Categories from '../components/Categories';
 import Sort, { list } from '../components/Sort';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import PizzaBlock from '../components/PizzaBlock';
 import Pagination from '../components/Pagination';
-import { IFiltersPayload, makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
+import { IFilterState, makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
 import { RootState, AppDispatch } from '../redux/store';
 
@@ -40,7 +39,7 @@ export const Home: React.FC = () => {
         sortProperty: 'rating',
       };
 
-      dispatch(makeFilters({ ...params, sort } as IFiltersPayload));
+      dispatch(makeFilters({ ...params, sort } as IFilterState));
 
       isSearch.current = true;
     }

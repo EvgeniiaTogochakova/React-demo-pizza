@@ -1,4 +1,4 @@
-import { ReactPaginateProps } from 'react-paginate';
+// import { ReactPaginateProps } from 'react-paginate';
 import ReactPaginate from 'react-paginate';
 import styles from './Pagination.module.scss';
 
@@ -7,7 +7,13 @@ import { makeCurrentPage } from '../../redux/slices/filterSlice';
 import { AppDispatch } from '../../redux/store';
 import { JSX } from 'react';
 
-function Pagination({ pageCount }: ReactPaginateProps): JSX.Element {
+
+interface IPaginateProps {
+  pageCount: number;
+}
+
+// function Pagination({ pageCount }: ReactPaginateProps): JSX.Element {
+function Pagination({ pageCount }:IPaginateProps): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
   return (
     <ReactPaginate

@@ -3,10 +3,10 @@ import { makeCategoryId } from '../redux/slices/filterSlice';
 import { AppDispatch, RootState } from '../redux/store';
 import { JSX } from 'react';
 
-const categories = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
+const categories: string[] = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
 
-function Categories():JSX.Element {
-  const { categoryId } = useSelector((state:RootState) => state.filter);
+function Categories(): JSX.Element {
+  const { categoryId } = useSelector((state: RootState) => state.filter);
   const dispatch = useDispatch<AppDispatch>();
 
   return (

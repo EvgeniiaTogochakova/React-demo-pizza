@@ -5,20 +5,13 @@ export interface ISort{
   sortProperty: string,
 }
 
-interface IFilterState{
+export interface IFilterState{
   categoryId: number;
   sort:ISort;
   asc: boolean;
   currentPage: number;
 }
 
-// Для типизации action.payload в makeFilters
-export interface IFiltersPayload {
-  sort: ISort;
-  asc: string; 
-  currentPage: string;
-  categoryId: string;
-}
 
 const initialState:IFilterState = {
   categoryId: 0,
@@ -43,9 +36,9 @@ export const filterSlice = createSlice({
     makeCurrentPage(state, action:PayloadAction<number>) {
       state.currentPage = action.payload;
     },
-    makeFilters(state, action:PayloadAction<IFiltersPayload>) {
+    makeFilters(state, action:PayloadAction<IFilterState>) {
       state.sort = action.payload.sort;
-      state.asc = JSON.parse(action.payload.asc);
+      state.asc = JSON.parse(String(action.payload.asc));
       state.currentPage = Number(action.payload.currentPage);
       state.categoryId = Number(action.payload.categoryId);
     },
