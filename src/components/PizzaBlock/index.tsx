@@ -1,6 +1,6 @@
 import React, { JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addProductToCart, selectCartItemById } from '../../redux/slices/cartSlice';
+import { addProductToCart, ICartItem, selectCartItemById } from '../../redux/slices/cartSlice';
 import { Link } from 'react-router-dom';
 import { AppDispatch } from '../../redux/store';
 import { IPizzaItem } from '../../utils/fetcher';
@@ -10,6 +10,8 @@ const doughType: string[] = ['тонкое', 'традиционное'];
 const choiceHandle = <T,>(index: T, setData: (index: T) => void) => {
   setData(index);
 };
+
+export type CartItemWithoutCount = Omit<ICartItem, 'count'>;
 
 function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
@@ -29,7 +31,7 @@ function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
   // };
 
   const onClickAdd = () => {
-    const item = {
+    const item: CartItemWithoutCount = {
       id,
       title,
       price,
