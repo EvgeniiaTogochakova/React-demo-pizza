@@ -32,7 +32,7 @@ function CartItem(obj: ICartItem): JSX.Element {
         </p>
       </div>
       <div className="cart__item-count">
-        <div
+        <button disabled={count===1}
           className="button button--outline button--circle cart__item-count-minus"
           onClick={() => dispatch(deleteProductFromCart(id))}>
           <svg
@@ -50,9 +50,9 @@ function CartItem(obj: ICartItem): JSX.Element {
               fill="#EB5A1E"
             />
           </svg>
-        </div>
+        </button>
         <b>{count}</b>
-        <div
+        <button
           className="button button--outline button--circle cart__item-count-plus"
           onClick={() => dispatch(addProductToCart(obj))}>
           <svg
@@ -70,7 +70,7 @@ function CartItem(obj: ICartItem): JSX.Element {
               fill="#EB5A1E"
             />
           </svg>
-        </div>
+        </button>
       </div>
       <div className="cart__item-price">
         <b>{price * count} ₽</b>
