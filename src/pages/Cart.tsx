@@ -1,16 +1,23 @@
 import { Link } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import { useSelector, useDispatch } from 'react-redux';
-import { clearCart, selectCart } from '../redux/slices/cartSlice';
+import { clearCart } from '../redux/slices/cartSlice';
 import CartEmpty from '../components/CartEmpty';
 import { AppDispatch } from '../redux/store';
 import { JSX } from 'react';
+import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
-function Cart():JSX.Element {
+function Cart(): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
-  const { items, totalPrice } = useSelector(selectCart);
+
+  // const { items, totalPrice } = useSelector(selectCart);
+  const items = useSelector(selectItems);
+  const totalPrice = useSelector(selectTotalPrice);
+
   console.log('товары в корзине', items);
-  const quantity = items.reduce((sum, item) => item.count + sum, 0);
+
+  // const quantity = items.reduce((sum, item) => item.count + sum, 0);
+  const quantity = useSelector(selectTotalQuantity);
 
   const ConfirmAndClearCart = () => {
     if (window.confirm('Ты действительно хочешь очистить корзину?')) {

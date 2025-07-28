@@ -1,9 +1,10 @@
 import React, { JSX } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addProductToCart, ICartItem, selectCartItemById } from '../../redux/slices/cartSlice';
+import { addProductToCart, ICartItem } from '../../redux/slices/cartSlice';
 import { Link } from 'react-router-dom';
 import { AppDispatch } from '../../redux/store';
 import { IPizzaItem } from '../../utils/fetcher';
+import { selectCartItemById } from '../../redux/selectors';
 
 const doughType: string[] = ['тонкое', 'традиционное'];
 

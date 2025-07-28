@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from '../store';
+
 import { CartItemWithoutCount } from '../../components/PizzaBlock';
 
 export interface ICartItem {
@@ -12,7 +12,7 @@ export interface ICartItem {
   type: string;
 }
 
-interface ICartState {
+export interface ICartState {
   totalPrice: number;
   items: ICartItem[];
 }
@@ -67,11 +67,6 @@ export const cartSlice = createSlice({
     },
   },
 });
-
-export const selectCart = (state: RootState) => state.cart;
-
-export const selectCartItemById = (id: string) => (state: RootState) =>
-  state.cart.items.find((obj) => obj.id === id);
 
 // Action creators are generated for each case reducer function
 export const { addProductToCart, deleteProductFromCart, removeAllPizzasById, clearCart } =

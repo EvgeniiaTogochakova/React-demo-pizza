@@ -1,13 +1,17 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import Search from './Search';
-import { selectCart } from '../redux/slices/cartSlice';
 import { JSX } from 'react';
+import { selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
-function Header():JSX.Element {
-  const { totalPrice, items } = useSelector(selectCart);
-  const quantity = items.reduce((sum, item) => item.count + sum, 0);
+function Header(): JSX.Element {
+  // const { totalPrice, items } = useSelector(selectCart);
+  const totalPrice = useSelector(selectTotalPrice);
+
+  // const quantity = items.reduce((sum, item) => item.count + sum, 0);
+  const quantity = useSelector(selectTotalQuantity);
+
   const { pathname } = useLocation();
 
   return (
@@ -23,7 +27,7 @@ function Header():JSX.Element {
             </div>
           </div>
         </Link>
-        {pathname !== '/cart' && (<Search />)}
+        {pathname !== '/cart' && <Search />}
         <div className="header__cart">
           {pathname !== '/cart' && (
             <Link to="/cart" className="button button--cart">
