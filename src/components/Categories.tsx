@@ -1,12 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { makeCategoryId } from '../redux/slices/filterSlice';
-import { AppDispatch, RootState } from '../redux/store';
-import { JSX } from 'react';
+import { AppDispatch } from '../redux/store';
+import React, { JSX } from 'react';
+import { selectCategoryId } from '../redux/selectors';
 
 const categories: string[] = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
 
 function Categories(): JSX.Element {
-  const { categoryId } = useSelector((state: RootState) => state.filter);
+  const categoryId = useSelector(selectCategoryId);
   const dispatch = useDispatch<AppDispatch>();
 
   return (
@@ -25,4 +26,4 @@ function Categories(): JSX.Element {
   );
 }
 
-export default Categories;
+export default React.memo(Categories);

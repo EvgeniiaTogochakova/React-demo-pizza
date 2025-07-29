@@ -10,6 +10,7 @@ import Pagination from '../components/Pagination';
 import { IFilterState, makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
 import { RootState, AppDispatch } from '../redux/store';
+import { selectFilter, selectPizzas, selectSearchValue } from '../redux/selectors';
 
 const itemsPerPage = 4;
 
@@ -21,11 +22,15 @@ export const Home: React.FC = () => {
 
   const isSearch = useRef<Boolean>(false);
 
-  const { items, totalCount, isLoading, error } = useSelector((state: RootState) => state.pizzas);
+  // const { items, totalCount, isLoading, error } = useSelector((state: RootState) => state.pizzas);
+  const { items, totalCount, isLoading, error } = useSelector(selectPizzas);
 
-  const { categoryId, sort, asc, currentPage } = useSelector((state: RootState) => state.filter);
 
-  const { searchValue } = useSelector((state: RootState) => state.search);
+  // const { categoryId, sort, asc, currentPage } = useSelector((state: RootState) => state.filter);
+  const { categoryId, sort, asc, currentPage } = useSelector(selectFilter);
+
+  // const { searchValue } = useSelector((state: RootState) => state.search);
+  const searchValue  = useSelector(selectSearchValue);
 
   const prevFilters = React.useRef({ categoryId, searchValue });
 

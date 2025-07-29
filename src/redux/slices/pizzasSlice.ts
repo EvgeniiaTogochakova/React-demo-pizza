@@ -18,7 +18,7 @@ export const fetchPizzas = createAsyncThunk<
   }
 });
 
-interface IPizzasState {
+export interface IPizzasState {
   items: IPizzaItem[] | [];
   totalCount: number;
   isLoading: boolean;

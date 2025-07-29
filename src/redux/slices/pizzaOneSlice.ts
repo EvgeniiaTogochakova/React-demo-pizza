@@ -4,7 +4,7 @@ import { fetcher, IPizzaItem } from '../../utils/fetcher';
 // 1. Интерфейс пиццы - смотри fetcher.ts
 
 // 2. Состояние слайса
-interface IPizzaOneState {
+export interface IPizzaOneState {
   item: IPizzaItem | null;
   isLoading: boolean;
   error: string | null; // Только строки для ошибок

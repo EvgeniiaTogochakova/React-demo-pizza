@@ -1,7 +1,8 @@
-import React, { ChangeEvent, JSX } from 'react';
+import React, { JSX } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { ISort, makeSort, toggleAsc } from '../redux/slices/filterSlice';
 import { AppDispatch, RootState } from '../redux/store';
+import { selectAsc, selectSort } from '../redux/selectors';
 
 export const list: ISort[] = [
   { name: 'популярности', sortProperty: 'rating' },
@@ -11,7 +12,10 @@ export const list: ISort[] = [
 
 function Sort(): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
-  const { sort, asc } = useSelector((state: RootState) => state.filter);
+
+  // const { sort, asc } = useSelector((state: RootState) => state.filter);
+  const sort = useSelector(selectSort);
+  const asc = useSelector(selectAsc);
 
   const sortRef = React.useRef<HTMLDivElement>(null);
   const [open, setOpen] = React.useState(false);
@@ -77,4 +81,4 @@ function Sort(): JSX.Element {
   );
 }
 
-export default Sort;
+export default React.memo(Sort);

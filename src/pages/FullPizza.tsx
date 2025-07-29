@@ -5,13 +5,14 @@ import { clearIdError, fetchPizzaOne, makeIdError } from '../redux/slices/pizzaO
 import PizzaBlock from '../components/PizzaBlock';
 import { Skeleton } from '../components/PizzaBlock/Skeleton';
 import { isValidId } from '../utils/validate';
-import { AppDispatch, RootState } from '../redux/store';
+import { AppDispatch } from '../redux/store';
+import { selectPizzaOne } from '../redux/selectors';
 
 function FullPizza(): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const { id } = useParams(); // Явно указываем тип параметра
-  const { item, isLoading, error, idError } = useSelector((state: RootState) => state.pizzaOne);
+  const { item, isLoading, error, idError } = useSelector(selectPizzaOne);
 
   console.log('ID from URL:', id);
   console.log('Current item:', item);

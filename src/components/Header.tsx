@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import Search from './Search';
-import { JSX } from 'react';
+import React, { JSX } from 'react';
 import { selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
 function Header(): JSX.Element {
@@ -69,4 +69,4 @@ function Header(): JSX.Element {
     </div>
   );
 }
-export default Header;
+export default React.memo(Header);

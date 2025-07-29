@@ -1,10 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-interface ISearchState {
+export interface ISearchState {
   searchValue: string;
 }
 
-const initialState:ISearchState = {
+export const initialState:ISearchState = {
   searchValue: '',
 };
 
