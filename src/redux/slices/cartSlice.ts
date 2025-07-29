@@ -1,6 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import { CartItemWithoutCount } from '../../components/PizzaBlock';
+import { getCartFromLS } from '../../utils/getCartFromLS';
+import calcTotalPrice from '../../utils/calcTotalPrice';
 
 export interface ICartItem {
   count: number;
@@ -17,9 +19,11 @@ export interface ICartState {
   items: ICartItem[];
 }
 
+const {items,totalPrice} = getCartFromLS();
+
 const initialState: ICartState = {
-  totalPrice: 0,
-  items: [],
+  totalPrice,
+  items,
 };
 
 export const cartSlice = createSlice({
@@ -33,8 +37,8 @@ export const cartSlice = createSlice({
       } else {
         state.items.push({ ...action.payload, count: 1 });
       }
-      state.totalPrice += action.payload.price;
-      // state.totalPrice = state.items.reduce((sum, item) => sum + item.price * item.count, 0);
+      // state.totalPrice += action.payload.price;
+      state.totalPrice = calcTotalPrice(state.items);
     },
 
     deleteProductFromCart(state, action: PayloadAction<string>) {

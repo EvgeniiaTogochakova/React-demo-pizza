@@ -3,16 +3,28 @@ import { useSelector } from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import Search from './Search';
 import React, { JSX } from 'react';
-import { selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
+import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
 function Header(): JSX.Element {
+  const isMounted=React.useRef(false);
+
   // const { totalPrice, items } = useSelector(selectCart);
   const totalPrice = useSelector(selectTotalPrice);
+  const items = useSelector(selectItems);
 
   // const quantity = items.reduce((sum, item) => item.count + sum, 0);
   const quantity = useSelector(selectTotalQuantity);
 
   const { pathname } = useLocation();
+
+
+  React.useEffect(() => {
+    if (isMounted.current){
+      const json=JSON.stringify(items);
+      localStorage.setItem('cart', json);
+    }
+    isMounted.current=true;
+  }, [items]);
 
   return (
     <div className="header">
