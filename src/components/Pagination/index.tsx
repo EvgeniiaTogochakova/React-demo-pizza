@@ -13,7 +13,8 @@ interface IPaginateProps {
 }
 
 // function Pagination({ pageCount }: ReactPaginateProps): JSX.Element {
-function Pagination({ pageCount }:IPaginateProps): JSX.Element {
+// function Pagination({ pageCount }:IPaginateProps): JSX.Element {
+export const Pagination: React.FC<IPaginateProps>=({pageCount})=> {
   const dispatch = useDispatch<AppDispatch>();
   return (
     <ReactPaginate
@@ -30,4 +31,3 @@ function Pagination({ pageCount }:IPaginateProps): JSX.Element {
   );
 }
 
-export default Pagination;

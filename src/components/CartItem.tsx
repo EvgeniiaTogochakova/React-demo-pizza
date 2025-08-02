@@ -9,7 +9,8 @@ import { AppDispatch } from '../redux/store';
 import { JSX } from 'react';
 
 // function CartItem({ id, title, price, imageUrl, type, size, count }) {
-function CartItem(obj: ICartItem): JSX.Element {
+// function CartItem(obj: ICartItem): JSX.Element {
+export const CartItem:React.FC<ICartItem>=(obj)=> {
   const { id, title, price, imageUrl, type, size, count } = obj;
 
   const dispatch = useDispatch<AppDispatch>();
@@ -100,4 +101,3 @@ function CartItem(obj: ICartItem): JSX.Element {
   );
 }
 
-export default CartItem;

@@ -1,7 +1,7 @@
 import { JSX } from 'react';
-import NotFoundBlock from '../components/NotFoundBlock';
+import { NotFoundBlock } from '../components';
 
-function NotFound():JSX.Element {
+function NotFound(): JSX.Element {
   return <NotFoundBlock />;
 }
 

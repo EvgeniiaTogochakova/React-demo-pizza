@@ -1,20 +1,17 @@
-import React, { useRef } from 'react';
 import qs from 'qs';
+import React, { JSX, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import Categories from '../components/Categories';
-import Sort, { list } from '../components/Sort';
-import { Skeleton } from '../components/PizzaBlock/Skeleton';
-import PizzaBlock from '../components/PizzaBlock';
-import Pagination from '../components/Pagination';
+import { Categories, Sort, list, Skeleton, PizzaBlock, Pagination } from '../components';
 import { IFilterState, makeCurrentPage, makeFilters } from '../redux/slices/filterSlice';
 import { fetchPizzas } from '../redux/slices/pizzasSlice';
-import { RootState, AppDispatch } from '../redux/store';
+import { AppDispatch } from '../redux/store';
 import { selectFilter, selectPizzas, selectSearchValue } from '../redux/selectors';
 
 const itemsPerPage = 4;
 
-export const Home: React.FC = () => {
+// export const Home: React.FC = () => {
+function Home(): JSX.Element {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
 
@@ -25,12 +22,11 @@ export const Home: React.FC = () => {
   // const { items, totalCount, isLoading, error } = useSelector((state: RootState) => state.pizzas);
   const { items, totalCount, isLoading, error } = useSelector(selectPizzas);
 
-
   // const { categoryId, sort, asc, currentPage } = useSelector((state: RootState) => state.filter);
   const { categoryId, sort, asc, currentPage } = useSelector(selectFilter);
 
   // const { searchValue } = useSelector((state: RootState) => state.search);
-  const searchValue  = useSelector(selectSearchValue);
+  const searchValue = useSelector(selectSearchValue);
 
   const prevFilters = React.useRef({ categoryId, searchValue });
 
@@ -128,3 +124,5 @@ export const Home: React.FC = () => {
     </>
   );
 };
+
+export default Home;

@@ -1,7 +1,8 @@
-import { JSX } from 'react';
-import styles from './NotFoundBlock.module.scss'
+import React, { JSX } from 'react';
+import styles from './NotFoundBlock.module.scss';
 
-function NotFoundBlock():JSX.Element {
+// function NotFoundBlock():JSX.Element {
+export const NotFoundBlock: React.FC = () => {
   return (
     <div className={styles.root}>
       <h1>
@@ -9,9 +10,10 @@ function NotFoundBlock():JSX.Element {
         <br />
         Ничего не найдено
       </h1>
-      <p className={styles.description}>К сожалению, данная страница отсутствует в нашем интернет-магазине.</p>
+      <p className={styles.description}>
+        К сожалению, данная страница отсутствует в нашем интернет-магазине.
+      </p>
     </div>
   );
-}
+};
 
-export default NotFoundBlock;

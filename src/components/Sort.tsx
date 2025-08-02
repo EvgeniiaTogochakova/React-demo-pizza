@@ -10,7 +10,8 @@ export const list: ISort[] = [
   { name: 'алфавиту', sortProperty: 'title' },
 ];
 
-function Sort(): JSX.Element {
+// function Sort(): JSX.Element {
+export const Sort: React.FC = React.memo(() => {
   const dispatch = useDispatch<AppDispatch>();
 
   // const { sort, asc } = useSelector((state: RootState) => state.filter);
@@ -79,6 +80,6 @@ function Sort(): JSX.Element {
       )}
     </div>
   );
-}
+});
 
 export default React.memo(Sort);

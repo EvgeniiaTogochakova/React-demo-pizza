@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import cartEmptyImg from '../assets/img/empty-cart.png';
 import { JSX } from 'react';
 
-function CartEmpty(): JSX.Element {
+// function CartEmpty(): JSX.Element {
+export const CartEmpty: React.FC=()=> {
   return (
     <div className="cart cart--empty">
       <h2>
@@ -24,4 +25,3 @@ function CartEmpty(): JSX.Element {
   );
 }
 
-export default CartEmpty;

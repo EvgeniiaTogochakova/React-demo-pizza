@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import CartItem from '../components/CartItem';
+import {CartItem, CartEmpty} from '../components';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearCart } from '../redux/slices/cartSlice';
-import CartEmpty from '../components/CartEmpty';
 import { AppDispatch } from '../redux/store';
 import { JSX } from 'react';
 import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';

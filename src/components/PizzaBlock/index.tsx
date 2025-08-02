@@ -14,7 +14,8 @@ const choiceHandle = <T,>(index: T, setData: (index: T) => void) => {
 
 export type CartItemWithoutCount = Omit<ICartItem, 'count'>;
 
-function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
+// function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
+export const PizzaBlock:React.FC<IPizzaItem>=(PizzaBlockItem)=>{
   const dispatch = useDispatch<AppDispatch>();
 
   const { id, title, price, imageUrl, sizes, types, category, rating } = PizzaBlockItem;
@@ -98,4 +99,3 @@ function PizzaBlock(PizzaBlockItem: IPizzaItem): JSX.Element {
   );
 }
 
-export default PizzaBlock;

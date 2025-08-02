@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import debounce from 'lodash.debounce';
 import styles from './Search.module.scss';
 import { useDispatch } from 'react-redux';
 import { makeSearchValue } from '../../redux/slices/searchSlice';
 
-function Search() {
+// function Search():JSX.Element {
+export const Search:React.FC=()=>{
   const dispatch=useDispatch();
   const [value, setValue] = React.useState('');
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -60,4 +61,3 @@ function Search() {
   );
 }
 
-export default Search;

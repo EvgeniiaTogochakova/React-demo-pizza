@@ -1,12 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
-import Search from './Search';
+import {Search} from './Search';
 import React, { JSX } from 'react';
 import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
-function Header(): JSX.Element {
-  const isMounted=React.useRef(false);
+// function Header(): JSX.Element {
+export const Header: React.FC = React.memo(() => {
+  const isMounted = React.useRef(false);
 
   // const { totalPrice, items } = useSelector(selectCart);
   const totalPrice = useSelector(selectTotalPrice);
@@ -17,13 +18,12 @@ function Header(): JSX.Element {
 
   const { pathname } = useLocation();
 
-
   React.useEffect(() => {
-    if (isMounted.current){
-      const json=JSON.stringify(items);
+    if (isMounted.current) {
+      const json = JSON.stringify(items);
       localStorage.setItem('cart', json);
     }
-    isMounted.current=true;
+    isMounted.current = true;
   }, [items]);
 
   return (
@@ -80,5 +80,4 @@ function Header(): JSX.Element {
       </div>
     </div>
   );
-}
-export default React.memo(Header);
+});

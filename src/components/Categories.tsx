@@ -6,7 +6,8 @@ import { selectCategoryId } from '../redux/selectors';
 
 const categories: string[] = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
 
-function Categories(): JSX.Element {
+// function Categories(): JSX.Element {
+export const Categories: React.FC = React.memo(() => {
   const categoryId = useSelector(selectCategoryId);
   const dispatch = useDispatch<AppDispatch>();
 
@@ -24,6 +25,4 @@ function Categories(): JSX.Element {
       </ul>
     </div>
   );
-}
-
-export default React.memo(Categories);
+});
