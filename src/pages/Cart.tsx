@@ -13,7 +13,7 @@ function Cart(): JSX.Element {
   const items = useSelector(selectItems);
   const totalPrice = useSelector(selectTotalPrice);
 
-  console.log('товары в корзине', items);
+  // console.log('товары в корзине', items);
 
   // const quantity = items.reduce((sum, item) => item.count + sum, 0);
   const quantity = useSelector(selectTotalQuantity);

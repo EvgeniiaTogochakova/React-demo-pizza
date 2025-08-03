@@ -13,8 +13,8 @@ function FullPizza(): JSX.Element {
   const { id } = useParams(); // Явно указываем тип параметра
   const { item, isLoading, error, idError } = useSelector(selectPizzaOne);
 
-  console.log('ID from URL:', id);
-  console.log('Current item:', item);
+  // console.log('ID from URL:', id);
+  // console.log('Current item:', item);
 
   React.useEffect(() => {
     if (!id) {
@@ -27,7 +27,7 @@ function FullPizza(): JSX.Element {
       return;
     }
     dispatch(clearIdError());
-    console.log('Dispatching fetchPizzaOne with id:', id);
+    // console.log('Dispatching fetchPizzaOne with id:', id);
     dispatch(fetchPizzaOne(id));
   }, [id, dispatch]);
 

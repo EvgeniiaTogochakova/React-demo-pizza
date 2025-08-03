@@ -4,7 +4,6 @@ import { ICartItem, ICartState } from './slices/cartSlice';
 import { IFilterState, ISort } from './slices/filterSlice';
 import { IPizzaOneState } from './slices/pizzaOneSlice';
 import { IPizzasState } from './slices/pizzasSlice';
-import { ISearchState } from './slices/searchSlice';
 
 const selectCart = (state: RootState): ICartState => state.cart;
 

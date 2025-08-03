@@ -61,7 +61,7 @@ export const fetcher = {
 
       url.searchParams.append('order', asc ? 'asc' : 'desc');
 
-      console.log(url.toString());
+      // console.log(url.toString());
 
       // const response = await fetch(url.toString());
       const response = await api.get(url.toString());
@@ -85,16 +85,16 @@ export const fetcher = {
 
         const totalCount = Array.isArray(allItems) ? allItems.length : 0;
 
-        console.log(items, totalCount);
+        // console.log(items, totalCount);
 
-        console.log('Успешно получены данные');
+        // console.log('Успешно получены данные');
         return {
           items,
           totalCount,
         };
       }
 
-      console.log('Все остальные случаи, включая 404');
+      // console.log('Все остальные случаи, включая 404');
       return { items: [], totalCount: 0 };
     } catch (error) {
       console.error('Произошла ошибка в fetcher.get', error);
@@ -107,7 +107,7 @@ export const fetcher = {
   getOne: async (id: string): Promise<IPizzaItem | null> => {
     try {
       const url = new URL(`${API_URL}/${id}`);
-      console.log(url.toString());
+      // console.log(url.toString());
 
       const response = await api.get(url.toString());
 

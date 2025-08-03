@@ -39,7 +39,7 @@ export const pizzasSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchPizzas.pending, (state) => {
-        console.log('Идет отправка');
+        // console.log('Идет отправка');
         state.items = [];
         state.isLoading = true;
         state.error = null;
@@ -48,13 +48,13 @@ export const pizzasSlice = createSlice({
         state.isLoading = false;
         state.items = action.payload.items;
         state.totalCount = action.payload.totalCount;
-        console.log(state, 'Все хорошо');
+        // console.log(state, 'Все хорошо');
       })
       .addCase(fetchPizzas.rejected, (state, action:PayloadAction<string | undefined>) => {
         state.isLoading = false;
         state.items = [];
         state.error = action.payload ?? 'Не удалось загрузить пиццы';
-        console.log('Произошла ошибка');
+        // console.log('Произошла ошибка');
       });
   },
 });

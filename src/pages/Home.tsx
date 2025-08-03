@@ -67,7 +67,7 @@ function Home(): JSX.Element {
         currentPage,
         limit: itemsPerPage,
       };
-      console.log('params из getItems', params);
+      // console.log('params из getItems', params);
       dispatch(fetchPizzas(params));
     };
 

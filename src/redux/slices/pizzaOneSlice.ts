@@ -29,7 +29,7 @@ export const fetchPizzaOne = createAsyncThunk<
 >('pizza/fetchPizzaOne', async (id, { rejectWithValue }) => {
   try {
     const pizza = await fetcher.getOne(id);
-    console.log('Вызван fetchPizzaOne');
+    // console.log('Вызван fetchPizzaOne');
     return pizza;
     
   } catch (error) {
