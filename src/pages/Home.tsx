@@ -75,6 +75,9 @@ function Home(): JSX.Element {
       getItems();
     }
 
+    // Обновляем prevFilters сразу после проверки!
+    prevFilters.current = { categoryId, searchValue };
+
     isSearch.current = false;
   }, [categoryId, sort, asc, searchValue, currentPage]);
 
@@ -123,6 +126,6 @@ function Home(): JSX.Element {
       <Pagination pageCount={totalPages} />
     </>
   );
-};
+}
 
 export default Home;

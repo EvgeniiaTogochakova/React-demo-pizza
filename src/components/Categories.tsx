@@ -4,7 +4,7 @@ import { AppDispatch } from '../redux/store';
 import React, { JSX } from 'react';
 import { selectCategoryId } from '../redux/selectors';
 
-const categories: string[] = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
+const categories: string[] = ['Все', 'Мясные', 'Вегетарианские', 'Гриль'];
 
 // function Categories(): JSX.Element {
 export const Categories: React.FC = React.memo(() => {

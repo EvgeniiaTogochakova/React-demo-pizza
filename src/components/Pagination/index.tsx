@@ -2,10 +2,10 @@
 import ReactPaginate from 'react-paginate';
 import styles from './Pagination.module.scss';
 
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { makeCurrentPage } from '../../redux/slices/filterSlice';
 import { AppDispatch } from '../../redux/store';
-import { JSX } from 'react';
+import { selectCurrentPage } from '../../redux/selectors';
 
 
 interface IPaginateProps {
@@ -16,6 +16,8 @@ interface IPaginateProps {
 // function Pagination({ pageCount }:IPaginateProps): JSX.Element {
 export const Pagination: React.FC<IPaginateProps>=({pageCount})=> {
   const dispatch = useDispatch<AppDispatch>();
+  const currentPage=useSelector(selectCurrentPage);
+
   return (
     <ReactPaginate
       className={styles.root}
@@ -24,8 +26,8 @@ export const Pagination: React.FC<IPaginateProps>=({pageCount})=> {
       nextLabel=">"
       // onPageChange={(event) => onChangePage(event.selected+1)}
       onPageChange={(event) => dispatch(makeCurrentPage(event.selected + 1))}
-      pageRangeDisplayed={4}
       pageCount={pageCount}
+      forcePage={currentPage-1}                  
       renderOnZeroPageCount={null}
     />
   );

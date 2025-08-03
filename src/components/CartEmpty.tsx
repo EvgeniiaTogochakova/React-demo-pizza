@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import cartEmptyImg from '../assets/img/empty-cart.png';
-import { JSX } from 'react';
 
 // function CartEmpty(): JSX.Element {
 export const CartEmpty: React.FC=()=> {

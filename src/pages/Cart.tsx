@@ -3,8 +3,8 @@ import {CartItem, CartEmpty} from '../components';
 import { useSelector, useDispatch } from 'react-redux';
 import { clearCart } from '../redux/slices/cartSlice';
 import { AppDispatch } from '../redux/store';
-import { JSX } from 'react';
 import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
+import { JSX } from 'react';
 
 function Cart(): JSX.Element {
   const dispatch = useDispatch<AppDispatch>();

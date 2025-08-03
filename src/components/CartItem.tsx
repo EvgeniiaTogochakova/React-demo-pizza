@@ -6,7 +6,6 @@ import {
   removeAllPizzasById,
 } from '../redux/slices/cartSlice';
 import { AppDispatch } from '../redux/store';
-import { JSX } from 'react';
 
 // function CartItem({ id, title, price, imageUrl, type, size, count }) {
 // function CartItem(obj: ICartItem): JSX.Element {

@@ -32,6 +32,8 @@ export const selectSort = (state:RootState):ISort=>selectFilter(state).sort;
 
 export const selectAsc = (state: RootState): boolean => selectFilter(state).asc;
 
+export const selectCurrentPage = (state: RootState): number => selectFilter(state).currentPage;
+
 export const selectPizzaOne = (state: RootState): IPizzaOneState => state.pizzaOne;
 
 export const selectPizzas = (state: RootState): IPizzasState => state.pizzas;
