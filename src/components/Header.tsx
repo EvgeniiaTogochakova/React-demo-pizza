@@ -1,8 +1,8 @@
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import logoSvg from '../assets/img/pizza-logo.svg';
 import {Search} from './Search';
-import React, { JSX } from 'react';
 import { selectItems, selectTotalPrice, selectTotalQuantity } from '../redux/selectors';
 
 // function Header(): JSX.Element {
@@ -34,8 +34,8 @@ export const Header: React.FC = React.memo(() => {
             {/* <img width="38" src="img/pizza-logo.svg" alt="Pizza logo" /> */}
             <img width="38" src={logoSvg} alt="Pizza logo" />
             <div>
-              <h1>React Pizza</h1>
-              <p>Самая вкусная пицца во&nbsp;Вселенной</p>
+              <h1>React DEMO Pizza</h1>
+              <p>Впусти меня в&nbsp;свою&nbsp;Вселенную</p>
             </div>
           </div>
         </Link>
