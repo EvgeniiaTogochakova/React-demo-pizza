@@ -8,3 +8,4 @@ export { CartItem } from './CartItem';
 export { Categories } from './Categories';
 export { Header } from './Header';
 export { Sort, list } from './Sort';
+export { CircleLoader } from './CircleLoader';
